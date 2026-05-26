@@ -59,6 +59,21 @@
                             <div class="form-group">
                                 <input class="form-control" type="password" name="confirm_password" placeholder="Confirm Password" required>
                             </div>
+                            <div class="form-group">
+                                <label class="d-block">Role</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="role" id="roleStudent" value="student" required>
+                                    <label class="form-check-label" for="roleStudent">Student</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="role" id="roleTeacher" value="teacher">
+                                    <label class="form-check-label" for="roleTeacher">Teacher</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="role" id="roleAdmin" value="admin">
+                                    <label class="form-check-label" for="roleAdmin">Admin</label>
+                                </div>
+                            </div>
                             <div class="form-group mb-0">
                                 <button class="btn btn-primary btn-block" type="submit">Register</button>
                             </div>

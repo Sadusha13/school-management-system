@@ -148,3 +148,9 @@ def delete_student(request,slug):
         create_notification(request.user, f"Deleted student: {student_name}")
         return redirect ('student_list')
     return HttpResponseForbidden()
+
+
+def teachers(request):
+    """Placeholder teachers list view for theme compatibility."""
+    # If you add a Teacher model later, replace this with real data
+    return render(request, "Home/teachers.html")

@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
 from django.utils.crypto import get_random_string
+from django.db import IntegrityError
 
 
 def signup_view(request):
@@ -14,17 +15,36 @@ def signup_view(request):
         last_name = request.POST['last_name']
         email = request.POST['email']
         password = request.POST['password']
+        confirm_password = request.POST.get('confirm_password')
         role = request.POST.get('role')  # Get role from the form (student, teacher, or admin)
-        
-        # Create the user
-        user = CustomUser.objects.create_user(
-            username=email,
-            email=email,
-            first_name=first_name,
-            last_name=last_name,
-            password=password,
-        )
-        
+
+        # Validate password confirmation
+        if confirm_password is not None and password != confirm_password:
+            messages.error(request, 'Passwords do not match.')
+            return render(request, 'authentication/register.html')
+
+        # Require role selection
+        if not role:
+            messages.error(request, 'Please select a role.')
+            return render(request, 'authentication/register.html')
+        # Prevent duplicate accounts
+        if CustomUser.objects.filter(email=email).exists():
+            messages.error(request, 'An account with this email already exists.')
+            return render(request, 'authentication/register.html')
+
+        # Create the user (guard against race conditions)
+        try:
+            user = CustomUser.objects.create_user(
+                username=email,
+                email=email,
+                first_name=first_name,
+                last_name=last_name,
+                password=password,
+            )
+        except IntegrityError:
+            messages.error(request, 'Unable to create account; email may already be registered.')
+            return render(request, 'authentication/register.html')
+
         # Assign the appropriate role
         if role == 'student':
             user.is_student = True
@@ -103,3 +123,10 @@ def logout_view(request):
     logout(request)
     messages.success(request, 'You have been logged out.')
     return redirect('index')
+
+
+def student_login_view(request):
+    """Render a student-only login page. POSTs are handled by the main login_view to keep auth logic centralized."""
+    if request.method == 'POST':
+        return login_view(request)
+    return render(request, 'authentication/student_login.html')

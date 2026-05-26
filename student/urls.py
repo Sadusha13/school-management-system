@@ -8,6 +8,9 @@ urlpatterns = [
     path('students/<str:slug>/', views.view_student, name='view_student'),
     path('edit/<str:slug>/', views.edit_student, name='edit_student'),
     path('delete/<str:slug>/', views.delete_student, name='delete_student'),
+    path('teachers.html', views.teachers, name='teachers'),
+    path('teacher-details.html', views.teachers, name='teacher_details'),
+    path('add/teacher-details.html', views.teachers, name='teacher_details_add'),
 
   
 
